@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local runtime state. These files may contain private messages, Telegram IDs,
+# notification decisions, and preference history.
+notification-agent/
+telegram-sessions/
+
+# Local editor/OS metadata.
+.DS_Store
+.idea/
+.vscode/
