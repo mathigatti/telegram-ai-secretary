@@ -8,6 +8,23 @@ It is meant for people who want fewer interruptions without missing messages tha
 need attention now: calls, direct urgent messages, same-day coordination, and
 someone saying they are at the door.
 
+## Why?
+
+Mobile phones keep us connected, but they have become so noisy that many people
+cannot keep notifications turned on. Turning them off solves the interruption
+problem, but creates a different one: checking the phone every few minutes "just
+in case" someone wrote something important.
+
+That loop is bad for focus and makes the phone more addictive, not less.
+
+Secretaries have long helped busy people stay reachable without personally
+processing every interruption. They filter irrelevant messages, understand
+context, and notify immediately when something actually needs attention. LLMs
+make a lightweight personal version of that possible for everyone.
+
+Secretary is an experiment in that direction: keep the phone quiet by default,
+but still let important messages break through.
+
 ## Features
 
 - Listens to incoming Telegram messages and call events from a user account.
@@ -132,3 +149,29 @@ This app processes private Telegram messages locally and may send selected
 message contents to Claude and ntfy. Review the prompt in `notification_agent.py`
 and the data files in `notification-agent/` before running it on sensitive
 accounts.
+
+## Related Ideas
+
+Secretary sits near a few broader ideas and tools:
+
+- [Secretary](https://en.wikipedia.org/wiki/Secretary), the human role this tool
+  is borrowing from.
+- [Attention economy](https://en.wikipedia.org/wiki/Attention_economy), the
+  economic incentive behind many distracting interfaces.
+- [Cognitive warfare](https://en.wikipedia.org/wiki/Cognitive_warfare), a more
+  extreme framing of competition over perception and attention.
+- [YIHAD CONTRA LAS CORPORACIONES DE LA DISTRACCION](https://yccd.ar/) and its
+  [disciplina](https://yccd.ar/disciplina.html) page.
+- [Guia cyberciruja para la autodeterminacion digital](https://www.421.news/es/guia-cyberciruja-para-la-autodeterminacion-digital/?ref=421-newsletter).
+- [News Feed Eradicator](https://chromewebstore.google.com/detail/news-feed-eradicator/fjcldmjmjhkklehbacihaiopjklihlgg?hl=en&pli=1),
+  a browser extension that removes automatic feeds from social networks so they
+  behave more like tools you intentionally open and search.
+
+## Next Steps
+
+- Extend beyond Telegram.
+- Add email as another input.
+- Support multiple LLM providers.
+- Add a small web UI for reviewing decisions and tuning rules.
+- Improve critical notification channels for phone sounds that feel closer to a
+  ringtone than a normal push notification.
