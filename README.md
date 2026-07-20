@@ -1,12 +1,14 @@
-# Secretary
+# Telegram AI Secretary
 
-Secretary is a small personal notification filter for Telegram. It listens to a
-Telegram user account with Telethon, applies deterministic rules, optionally asks
-Claude for judgment, and sends phone notifications through ntfy.
+Keep Telegram muted without missing what matters.
 
-It is meant for people who want fewer interruptions without missing messages that
-need attention now: calls, direct urgent messages, same-day coordination, and
-someone saying they are at the door.
+Telegram AI Secretary is a self-hosted AI notification filter for Telegram. It
+listens to a Telegram user account with Telethon, filters noisy chats, asks an
+LLM when context matters, and sends only important alerts to your phone through
+ntfy.
+
+It is designed for people who want notifications off by default without missing
+urgent messages, calls, same-day plans, or someone waiting at the door.
 
 ## Why?
 
@@ -22,8 +24,18 @@ processing every interruption. They filter irrelevant messages, understand
 context, and notify immediately when something actually needs attention. LLMs
 make a lightweight personal version of that possible for everyone.
 
-Secretary is an experiment in that direction: keep the phone quiet by default,
-but still let important messages break through.
+Telegram AI Secretary is an experiment in that direction: keep the phone quiet
+by default, but still let important messages break through.
+
+## Use Cases
+
+- Keep Telegram muted while still receiving urgent DMs.
+- Get notified when someone asks "are you home?" or "can we meet today?"
+- Let calls and same-day coordination bypass do-not-disturb.
+- Ignore group chatter unless you are mentioned.
+- Send critical ntfy alerts when someone is waiting outside.
+- Use recent private-chat context so "I organized myself, I will pass by at 13"
+  can be understood as important after a previous "please let me know".
 
 ## Features
 
@@ -48,8 +60,8 @@ but still let important messages break through.
 ## Install
 
 ```bash
-git clone https://github.com/your-user/secretary.git
-cd secretary
+git clone https://github.com/mathigatti/telegram-ai-secretary.git
+cd telegram-ai-secretary
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env
@@ -83,14 +95,14 @@ echo '{"sender_name":"Alex","sender_is_bot":false,"is_private":true,"event_type"
 Copy the template and edit the paths/user:
 
 ```bash
-sudo cp systemd/secretary-telegram-listener.service /etc/systemd/system/
+sudo cp systemd/telegram-ai-secretary-listener.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now secretary-telegram-listener.service
-systemctl status secretary-telegram-listener.service --no-pager
+sudo systemctl enable --now telegram-ai-secretary-listener.service
+systemctl status telegram-ai-secretary-listener.service --no-pager
 ```
 
-The template assumes the app lives at `/opt/secretary`; adjust it if you deploy
-elsewhere.
+The template assumes the app lives at `/opt/telegram-ai-secretary`; adjust it if
+you deploy elsewhere.
 
 ## Fast Rules
 
@@ -133,6 +145,17 @@ They are ignored by git.
    and `confidence`.
 5. If `notify=true`, the agent sends the text to ntfy.
 
+```mermaid
+flowchart LR
+    A[Telegram user account] --> B[Telethon listener]
+    B --> C[Fast rules]
+    C -->|discard| D[No notification]
+    C -->|notify| E[ntfy push]
+    C -->|needs judgment| F[Claude with recent context]
+    F -->|notify=true| E
+    F -->|notify=false| D
+```
+
 Urgency maps to ntfy priority:
 
 - `low` -> `low`
@@ -143,6 +166,17 @@ Urgency maps to ntfy priority:
 The actual phone sound is controlled by the ntfy app and your operating system's
 notification channel settings.
 
+## How Is This Different From A Telegram Forwarder?
+
+Telegram AI Secretary is not a forwarding tool. It is an interruption filter.
+It does not try to copy every message somewhere else; it decides whether a
+message deserves to interrupt you.
+
+Most Telegram forwarders are optimized for routing messages based on channels,
+keywords, or regular expressions. This project is optimized for personal
+attention management: direct messages, context, urgency, same-day coordination,
+and phone notification priority.
+
 ## Privacy Notes
 
 This app processes private Telegram messages locally and may send selected
@@ -152,7 +186,7 @@ accounts.
 
 ## Related Ideas
 
-Secretary sits near a few broader ideas and tools:
+Telegram AI Secretary sits near a few broader ideas and tools:
 
 - [Secretary](https://en.wikipedia.org/wiki/Secretary), the human role this tool
   is borrowing from.
